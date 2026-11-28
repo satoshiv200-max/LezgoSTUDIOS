@@ -92,6 +92,8 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 .app{border-inline-start:3px solid #9678ff}.app:has(.pill.pending){border-inline-start-color:var(--gold)}.app:has(.pill.accepted){border-inline-start-color:var(--green)}.app:has(.pill.rejected){border-inline-start-color:var(--red)}
 .appactions .btn.on{background:#9678ff33;border-color:#9678ff}
 @media(max-width:430px){.stat{padding:9px 11px}.marquee span{font-size:13px}}
+.apphead .pill{align-self:flex-start;white-space:nowrap}
+.tabbadge{background:var(--red);color:#1a0b10;border-radius:99px;padding:0 8px;font-size:11px;font-weight:900;margin-inline-start:8px}
 </style>
 </head>
 <body>
@@ -114,6 +116,7 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
   <button id="profileMenuBtn" type="button" role="menuitem">👤 الملف الشخصي</button>
   <button id="statusMenuBtn" type="button" role="menuitem">📋 حالة طلبي</button>
   <button id="cardMenuBtn" type="button" role="menuitem" class="hidden">🪪 بطاقتي</button>
+  <button id="memberSettingsBtn" type="button" role="menuitem" class="hidden">⚙ إعدادات الموظف</button>
   <button id="menuDashboardBtn" type="button" role="menuitem" class="hidden">⚙ لوحة التحكم</button>
   <button id="menuLogoutBtn" type="button" role="menuitem" class="signout">↪ تسجيل الخروج</button>
 </div>
@@ -145,10 +148,12 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 <section class="section wrap" id="careers"><div class="join"><div><div class="kicker">انضم إلينا</div><h2>هل لديك مهارة تستحق أن تُرى؟</h2><p class="sub">قدّم طلبك، أخبرنا بما تجيده، ودعنا نبني شيئاً رائعاً معاً.</p><div class="chips"><span>مبرمج Roblox</span><span>مصمم خرائط</span><span>مصمم واجهات UI</span><span>مصمم 3D</span><span>Animator</span><span>صانع محتوى</span><span>اختبار الألعاب</span></div></div><button class="btn primary" id="applyBtn2">قدّم طلب الانضمام ←</button></div></section>
 </main>
 <section class="dashboard wrap" id="dashboard"><div class="topline"><div><div class="kicker">مساحة الإدارة</div><h2>لوحة تحكم LezgoSTUDIOS</h2><p class="hint" id="dashIdentity"></p></div><button class="btn secondary small" id="backBtn">العودة للموقع</button></div>
-<div class="dashgrid"><aside class="side"><button class="active" data-tab="apps">طلبات التوظيف</button><button id="teamAdmin" data-tab="teamAdmin">إدارة الأعضاء</button><button id="logoutBtn" class="danger">تسجيل الخروج</button></aside>
+<div class="dashgrid"><aside class="side"><button class="active" data-tab="apps">طلبات التوظيف</button><button id="teamAdmin" data-tab="teamAdmin">إدارة الأعضاء</button><button data-tab="members">الموظفون</button><button id="resignTab" data-tab="resign">طلبات الاستقالة</button><button id="logoutBtn" class="danger">تسجيل الخروج</button></aside>
 <div class="mainpanel"><div id="appsPanel"><h3>طلبات الانضمام</h3><div class="metricgrid"><div class="metric"><b id="totalCount">0</b><small>كل الطلبات</small></div><div class="metric"><b id="pendingCount">0</b><small>قيد المراجعة</small></div><div class="metric"><b id="acceptedCount">0</b><small>مقبولة</small></div><div class="metric"><b id="rejectedCount">0</b><small>مرفوضة</small></div></div>
 <div class="appactions"><button class="btn secondary small" data-filter="all">الكل</button><button class="btn secondary small" data-filter="pending">قيد المراجعة</button><button class="btn secondary small" data-filter="accepted">مقبولة</button><button class="btn secondary small" data-filter="rejected">مرفوضة</button></div><div id="applications"></div></div>
-<div id="teamPanel" class="hidden"><h3>إدارة صلاحيات الفريق</h3><p class="hint">إدارة الرتب متاحة للمالك فقط. أدخل البريد الإلكتروني الموثّق للعضو.</p><div class="field"><label>البريد الإلكتروني للعضو</label><input id="memberEmail" type="email" placeholder="member@gmail.com"></div><div class="field"><label>الصلاحية</label><select id="memberRole"><option value="member">عضو</option><option value="admin">مشرف</option></select></div><button class="btn primary" id="saveRole">حفظ الصلاحية</button><p class="hint">لا تمنح صلاحية المشرف إلا للأشخاص الذين تثق بهم.</p></div></div></div></section>
+<div id="teamPanel" class="hidden"><h3>إدارة صلاحيات الفريق</h3><p class="hint">إدارة الرتب متاحة للمالك فقط. أدخل البريد الإلكتروني الموثّق للعضو.</p><div class="field"><label>البريد الإلكتروني للعضو</label><input id="memberEmail" type="email" placeholder="member@gmail.com"></div><div class="field"><label>الصلاحية</label><select id="memberRole"><option value="member">عضو</option><option value="admin">مشرف</option></select></div><button class="btn primary" id="saveRole">حفظ الصلاحية</button><p class="hint">لا تمنح صلاحية المشرف إلا للأشخاص الذين تثق بهم.</p></div>
+<div id="membersPanel" class="hidden"><h3>الموظفون</h3><p class="hint">الموظفون المقبولون حاليًا. الطرد للمالك فقط.</p><div id="membersList"></div></div>
+<div id="resignPanel" class="hidden"><h3>طلبات الاستقالة</h3><div id="resignList"></div><h3 style="margin-top:26px">سجل الإجراءات</h3><div id="actionsLog"></div></div></div></div></section>
 <footer class="footer wrap"><span>© <span id="year"></span> LezgoSTUDIOS. جميع الحقوق محفوظة.</span><span>صُنع بشغف للألعاب والمبدعين ✦</span></footer>
 <div class="modal" id="loginModal"><div class="dialog"><div class="dialoghead"><h3>مرحباً بك في LezgoSTUDIOS</h3><button class="close" data-close>×</button></div><p class="sub">سجّل الدخول بحساب Google لمتابعة طلبك أو التقديم للفريق.</p><button class="btn primary" id="googleLogin" style="width:100%">🌐 المتابعة باستخدام Google</button><p class="hint" id="authHint">سيتم تحويلك إلى Google لإكمال تسجيل الدخول، ثم تعود إلى الموقع.</p></div></div>
 <div class="modal" id="applyModal"><div class="dialog"><div class="dialoghead"><h3>طلب الانضمام إلى الفريق</h3><button class="close" data-close>×</button></div><form id="applyForm">
@@ -167,6 +172,9 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 <canvas id="cardCanvas" width="1000" height="600" style="width:100%;height:auto;display:block;border-radius:22px;background:#0b1020" aria-label="بطاقة عضو LezgoSTUDIOS"></canvas>
 <p class="hint" style="margin:12px 0 0">هذه بطاقة تعريفية للمشاركة، وليست وثيقة رسمية.</p>
 <div class="appactions"><button class="btn primary" id="cardDownload" type="button">⬇ تحميل البطاقة</button><button class="btn secondary" id="cardShare" type="button">↗ مشاركة</button></div></div></div>
+<div class="modal" id="memberModal"><div class="dialog"><div class="dialoghead"><h3>⚙ إعدادات الموظف</h3><button class="close" data-close>×</button></div><p class="hint" id="mInfo"></p>
+<div class="notice">يمكنك من هنا تقديم استقالتك، وتصل إلى الإدارة لمراجعتها.</div><p class="hint" id="resignState"></p>
+<form id="resignForm"><div class="field"><label>سبب الاستقالة (اختياري)</label><textarea name="reason" maxlength="500" placeholder="اكتب سبب استقالتك..."></textarea></div><button class="btn secondary danger" type="submit" style="width:100%">تقديم الاستقالة</button></form></div></div>
 <div class="toast" id="toast"></div>
 <script>
 /* Add your Supabase project URL and anon/public key here. Never put a service_role key in this file. */
@@ -217,7 +225,7 @@ function updateLogin(){
   account.style.display=currentUser?"inline-flex":"none";
   $("#ownerDashboardBtn").classList.toggle("hidden",!isOwner);
   $("#menuDashboardBtn").classList.toggle("hidden",!(profile?.role==="owner"||profile?.role==="admin"));
-  if(!currentUser)member=null;$("#cardMenuBtn").classList.toggle("hidden",!member);
+  if(!currentUser)member=null;$("#cardMenuBtn").classList.toggle("hidden",!member);$("#memberSettingsBtn").classList.toggle("hidden",!member);
   if(currentUser){
     const email=currentUser.email||"حساب Google";
     const name=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"حساب Google";
@@ -270,16 +278,72 @@ $("#googleLogin").onclick=async()=>{
 $("#applyBtn").onclick=$("#applyBtn2").onclick=()=>{if(!currentUser){modal("loginModal");return}modal("applyModal")};
 $("#backBtn").onclick=()=>{$("#dashboard").style.display="none";$("#publicSite").style.display="block";window.scrollTo(0,0)};
 $("#logoutBtn").onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;profile=null;$("#dashboard").style.display="none";$("#publicSite").style.display="block";updateLogin();toast("تم تسجيل الخروج")};
-function openDashboard(){if(!profile||!["owner","admin"].includes(profile.role))return;$("#publicSite").style.display="none";$("#dashboard").style.display="block";$("#dashIdentity").textContent=`${currentUser.email} • ${profile.role==="owner"?"مالك الاستوديو":"مشرف"}`;$("#teamAdmin").classList.toggle("hidden",profile.role!=="owner");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="apps"));$("#teamPanel").classList.add("hidden");$("#appsPanel").classList.remove("hidden");window.scrollTo(0,0);loadApplications()}
+function openDashboard(){if(!profile||!["owner","admin"].includes(profile.role))return;$("#publicSite").style.display="none";$("#dashboard").style.display="block";$("#dashIdentity").textContent=`${currentUser.email} • ${profile.role==="owner"?"مالك الاستوديو":"مشرف"}`;$("#teamAdmin").classList.toggle("hidden",profile.role!=="owner");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab==="apps"));["teamPanel","membersPanel","resignPanel"].forEach(i=>$("#"+i).classList.add("hidden"));$("#appsPanel").classList.remove("hidden");window.scrollTo(0,0);loadMembers(true)}
 async function loadApplications(){if(!db)return;let q=db.from("applications").select("*").order("created_at",{ascending:false});const {data,error}=await q;if(error){toast("تعذر تحميل الطلبات: "+error.message);return}applications=data||[];renderApps()}
 function statusAr(s){return s==="pending"?"قيد المراجعة":s==="accepted"?"مقبول":"مرفوض"}
 function renderApps(){let all=applications;$("#totalCount").textContent=all.length;$("#pendingCount").textContent=all.filter(a=>a.status==="pending").length;$("#acceptedCount").textContent=all.filter(a=>a.status==="accepted").length;$("#rejectedCount").textContent=all.filter(a=>a.status==="rejected").length;let shown=all.filter(a=>filter==="all"||a.status===filter);$("#applications").innerHTML=shown.length?shown.map(a=>`<article class="app"><div class="apphead"><div><b>${esc(a.applicant_name)}</b> <span class="hint">(@${esc(a.roblox_username)})</span><div class="hint">${new Date(a.created_at).toLocaleString("ar")} · ${esc(a.user_id)}</div></div><span class="pill ${esc(a.status)}">${statusAr(a.status)}</span></div><p><b>المجال:</b> ${esc(a.requested_role)}<br>${esc(a.message)}${a.portfolio_url?`<br><a target="_blank" rel="noopener" href="${esc(a.portfolio_url)}">رابط الأعمال</a>`:""}</p>${a.assigned_role?`<p><b>الرتبة المعتمدة:</b> ${esc(a.assigned_role)}</p>`:""}${a.status==="pending"?`<div class="appactions"><button class="btn primary small" onclick="reviewApp('${esc(a.id)}','accepted')">قبول وتحديد الرتبة</button><button class="btn secondary small" onclick="reviewApp('${esc(a.id)}','rejected')">رفض الطلب</button></div>`:""}</article>`).join(""):'<p class="sub">لا توجد طلبات في هذا القسم حتى الآن.</p>'}
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;renderApps()});
 window.reviewApp=async(id,status)=>{let assigned=null;if(status==="accepted"){assigned=prompt("اكتب الرتبة التي ستُمنح لهذا العضو:","مطور");if(!assigned)return}const {error}=await db.rpc("review_application",{p_application_id:id,p_status:status,p_assigned_role:assigned});if(error){toast(error.message);return}toast(status==="accepted"?"تم قبول الطلب":"تم رفض الطلب");loadApplications()};
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#appsPanel").classList.toggle("hidden",b.dataset.tab!=="apps");$("#teamPanel").classList.toggle("hidden",b.dataset.tab!=="teamAdmin")});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));const P={apps:"appsPanel",teamAdmin:"teamPanel",members:"membersPanel",resign:"resignPanel"};Object.entries(P).forEach(([k,id])=>$("#"+id).classList.toggle("hidden",b.dataset.tab!==k));if(b.dataset.tab==="members"||b.dataset.tab==="resign")loadMembers()});
 $("#saveRole").onclick=async()=>{if(profile?.role!=="owner"){toast("هذه العملية للمالك فقط");return}let email=$("#memberEmail").value.trim().toLowerCase(),role=$("#memberRole").value;if(!email){toast("أدخل البريد الإلكتروني");return}const {error}=await db.rpc("set_member_role",{p_email:email,p_role:role});if(error){toast(error.message);return}toast("تم تحديث صلاحية العضو")};
 $("#applyForm").onsubmit=async e=>{e.preventDefault();if(!currentUser||!db){toast("سجّل الدخول أولاً وأكمل إعداد الخادم");return}const f=new FormData(e.target);const {error}=await db.rpc("submit_application",{p_name:f.get("name"),p_roblox:f.get("roblox"),p_requested_role:f.get("role"),p_message:f.get("message"),p_portfolio_url:f.get("portfolio")||null});if(error){toast(error.message);return}e.target.reset();modal("applyModal",false);toast("تم إرسال طلبك بنجاح!");showStatus()}
 async function showStatus(){if(!db||!currentUser)return;const {data,error}=await db.from("applications").select("status,requested_role,assigned_role,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1).maybeSingle();if(error){toast(error.message);return}$("#statusContent").innerHTML=data?`<p>آخر طلب: <b>${statusAr(data.status)}</b></p><p>المجال: ${esc(data.requested_role)}</p><p>تاريخ الإرسال: ${new Date(data.created_at).toLocaleString("ar")}</p>${data.assigned_role?`<p>الرتبة: ${esc(data.assigned_role)}</p>`:""}`:"<p>لم ترسل أي طلب بعد.</p>";modal("statusModal")}
+
+/* ---------- Employees: fire / resignation ---------- */
+let actions=[];
+const nameOf=uid=>(applications.find(a=>a.user_id===uid)||{}).applicant_name||("#"+String(uid).slice(0,6));
+async function loadMembers(silent){
+  if(!db)return;
+  await loadApplications();
+  const {data,error}=await db.from("employment_actions").select("*").order("created_at",{ascending:false});
+  if(error){actions=[];if(!silent)toast("شغّل ملف employment_setup.sql في Supabase أولاً: "+error.message)}else actions=data||[];
+  renderMembers();renderResign();
+}
+function renderMembers(){
+  const gone=new Set(actions.filter(a=>a.kind==="termination"||(a.kind==="resignation"&&a.status==="approved")).map(a=>a.user_id));
+  const pend=new Set(actions.filter(a=>a.kind==="resignation"&&a.status==="pending").map(a=>a.user_id));
+  const seen=new Set(),list=applications.filter(a=>a.status==="accepted"&&!gone.has(a.user_id)&&!seen.has(a.user_id)&&seen.add(a.user_id));
+  const owner=profile?.role==="owner";
+  $("#membersList").innerHTML=list.length?list.map(a=>`<article class="app"><div class="apphead"><div><b>${esc(a.applicant_name)}</b> <span class="hint">(@${esc(a.roblox_username)})</span><div class="hint">${new Date(a.created_at).toLocaleDateString("ar")}</div></div><span class="pill accepted">${esc(a.assigned_role||"عضو")}</span></div>${pend.has(a.user_id)?'<p class="danger">⚠ لديه طلب استقالة قيد المراجعة</p>':""}${owner?`<div class="appactions"><button class="btn secondary small danger" data-fire="${esc(a.user_id)}" data-name="${esc(a.applicant_name)}">🚫 طرد الموظف</button></div>`:""}</article>`).join(""):'<p class="sub">لا يوجد موظفون حاليًا.</p>';
+}
+function renderResign(){
+  const rs=actions.filter(a=>a.kind==="resignation"),pend=rs.filter(a=>a.status==="pending");
+  $("#resignTab").innerHTML="طلبات الاستقالة"+(pend.length?`<span class="tabbadge">${pend.length}</span>`:"");
+  $("#resignList").innerHTML=pend.length?pend.map(a=>`<article class="app"><div class="apphead"><div><b>${esc(nameOf(a.user_id))}</b><div class="hint">${new Date(a.created_at).toLocaleString("ar")}</div></div><span class="pill pending">قيد المراجعة</span></div><p>${esc(a.reason||"بدون سبب مذكور")}</p><div class="appactions"><button class="btn primary small" data-res="${esc(a.id)}" data-ok="1">قبول الاستقالة</button><button class="btn secondary small" data-res="${esc(a.id)}" data-ok="0">رفض</button></div></article>`).join(""):'<p class="sub">لا توجد طلبات استقالة معلّقة.</p>';
+  const L={termination:"طرد",resignation:"استقالة"},S={done:"تم",approved:"مقبولة",rejected:"مرفوضة",pending:"معلّقة"};
+  const done=actions.filter(a=>!(a.kind==="resignation"&&a.status==="pending"));
+  $("#actionsLog").innerHTML=done.length?done.map(a=>`<div class="app"><b>${esc(nameOf(a.user_id))}</b> · ${L[a.kind]} · <span class="hint">${S[a.status]||""} · ${new Date(a.created_at).toLocaleDateString("ar")}</span>${a.reason?`<div class="hint">${esc(a.reason)}</div>`:""}</div>`).join(""):'<p class="sub">لا توجد إجراءات بعد.</p>';
+}
+$("#membersList").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-fire]");if(!b)return;
+  if(profile?.role!=="owner"){toast("الطرد للمالك فقط");return}
+  const nm=b.dataset.name;if(!confirm("هل تريد طرد "+nm+" من الفريق؟ لا يمكن التراجع عن هذا الإجراء من الموقع."))return;
+  const reason=prompt("سبب الطرد (اختياري):","");if(reason===null)return;
+  b.disabled=true;const {error}=await db.rpc("fire_member",{p_user_id:b.dataset.fire,p_reason:reason});b.disabled=false;
+  if(error){toast(error.message);return}toast("تم طرد الموظف");loadMembers();
+});
+$("#resignList").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-res]");if(!b)return;const ok=b.dataset.ok==="1";
+  if(ok&&!confirm("قبول الاستقالة سينهي عمل الموظف. هل أنت متأكد؟"))return;
+  b.disabled=true;const {error}=await db.rpc("review_resignation",{p_id:b.dataset.res,p_approve:ok});b.disabled=false;
+  if(error){toast(error.message);return}toast(ok?"تم قبول الاستقالة":"تم رفض الاستقالة");loadMembers();
+});
+/* employee side */
+async function refreshResign(){
+  const {data}=await db.from("employment_actions").select("status").eq("user_id",currentUser.id).eq("kind","resignation").order("created_at",{ascending:false}).limit(1).maybeSingle();
+  const pending=data?.status==="pending";
+  $("#resignForm").classList.toggle("hidden",pending);
+  $("#resignState").textContent=pending?"طلب استقالتك قيد المراجعة من الإدارة.":(data?.status==="rejected"?"تم رفض آخر طلب استقالة قدّمته.":"");
+}
+$("#memberSettingsBtn").onclick=async()=>{
+  $("#accountMenu").classList.remove("open");if(!member)return;
+  $("#mInfo").textContent=`${member.applicant_name} • ${member.assigned_role}`;modal("memberModal");await refreshResign();
+};
+$("#resignForm").onsubmit=async e=>{
+  e.preventDefault();if(!confirm("هل أنت متأكد أنك تريد تقديم استقالتك؟"))return;
+  const {error}=await db.rpc("submit_resignation",{p_reason:new FormData(e.target).get("reason")||null});
+  if(error){toast(error.message);return}e.target.reset();toast("تم إرسال استقالتك إلى الإدارة");refreshResign();
+};
 
 /* ---------- Digital member card ---------- */
 async function refreshMember(){
@@ -287,6 +351,7 @@ async function refreshMember(){
   const {data,error}=await db.from("applications").select("applicant_name,assigned_role,created_at").eq("user_id",currentUser.id).eq("status","accepted").order("created_at",{ascending:false}).limit(1).maybeSingle();
   if(error){console.error(error);return}
   member=data&&data.assigned_role?data:null;
+  if(member){const r=await db.from("employment_actions").select("kind,status").eq("user_id",currentUser.id);if(!r.error&&(r.data||[]).some(a=>a.kind==="termination"||(a.kind==="resignation"&&a.status==="approved")))member=null}
   if(member){try{if(!localStorage.getItem("lz_card_"+currentUser.id)){localStorage.setItem("lz_card_"+currentUser.id,"1");toast("🎉 تم قبولك! بطاقة العضو جاهزة من قائمة حسابك")}}catch{}}
 }
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
