@@ -52,7 +52,7 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 .account-trigger .account-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#3a4560;border:1px solid #ffffff40;flex:none}
 .account-trigger .account-initial{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9b83ff,#36b9c5);font-weight:900;flex:none}
 .account-trigger .account-email{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:175px;font-size:12px}
-.account-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:25;width:min(290px,90vw);padding:10px;border:1px solid #ffffff25;border-radius:17px;background:linear-gradient(145deg,#1b2540,#101624);box-shadow:0 20px 60px #000b;direction:rtl}
+.account-avatar-wrap{width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:#39445e;color:#fff;font-weight:800}.account-avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}.account-trigger{max-width:240px;gap:8px;padding:6px 10px}.account-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:25;width:min(290px,90vw);padding:10px;border:1px solid #ffffff25;border-radius:17px;background:linear-gradient(145deg,#1b2540,#101624);box-shadow:0 20px 60px #000b;direction:rtl}
 .account-menu.open{display:block}
 .account-menu-head{display:flex;align-items:center;gap:11px;padding:10px;border-bottom:1px solid #ffffff18;margin-bottom:7px}
 .account-menu-head img,.account-menu-head .account-initial{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#39445e;display:grid;place-items:center;flex:none}
@@ -71,6 +71,21 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 <div class="nav-actions">
 <button class="btn secondary small" id="loginBtn">تسجيل الدخول بـ Google ↗</button>
 <button class="btn primary small hidden" id="ownerDashboardBtn" type="button">⚙ لوحة المالك</button>
+<button class="btn secondary small account-trigger" id="accountBtn" type="button"
+  aria-expanded="false" aria-haspopup="true" style="display:none">
+  <span class="account-avatar-wrap" id="accountAvatar">G</span>
+  <span class="account-email" id="accountEmail"></span>
+  <span aria-hidden="true">⌄</span>
+</button>
+<div class="account-menu" id="accountMenu" role="menu">
+  <div class="account-menu-head">
+    <span class="account-avatar-wrap" id="menuAvatar">G</span>
+    <div><strong id="menuName">حساب Google</strong><small id="menuEmail"></small></div>
+  </div>
+  <button id="profileMenuBtn" type="button" role="menuitem">👤 الملف الشخصي</button>
+  <button id="menuDashboardBtn" type="button" role="menuitem" class="hidden">⚙ لوحة التحكم</button>
+  <button id="menuLogoutBtn" type="button" role="menuitem" class="signout">↪ تسجيل الخروج</button>
+</div>
 </div></header>
 <main id="publicSite">
 <section class="wrap hero" id="home"><div><div class="eyebrow"><i class="dot"></i> استوديو ألعاب مستقل • نصنع المستقبل</div>
@@ -127,7 +142,21 @@ function modal(id,on=true){$("#"+id).classList.toggle("show",on)}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("show"));
 $("#year").textContent=new Date().getFullYear();
 function authReady(){if(!db){toast("يجب إكمال إعداد Google وSupabase أولاً");return false}return true}
-async function refreshSession(){if(!db)return;const {data:{session}}=await db.auth.getSession();if(session){currentUser=session.user;await loadProfile();updateLogin()}db.auth.onAuthStateChange(async(_event,session)=>{currentUser=session?.user||null;if(currentUser)await loadProfile();else profile=null;updateLogin()})}
+async function refreshSession(){
+  if(!db){console.error("Supabase client could not be initialized. Check the project URL, publishable key, and CDN script.");return}
+  const {data,error}=await db.auth.getSession();
+  if(error){console.error("Could not read Supabase session:",error);toast("تعذر التحقق من جلسة الدخول: "+error.message);return}
+  currentUser=data.session?.user||null;
+  updateLogin();
+  if(currentUser) await loadProfile();
+
+  db.auth.onAuthStateChange((_event,session)=>{
+    currentUser=session?.user||null;
+    profile=null;
+    updateLogin();
+    if(currentUser) setTimeout(()=>loadProfile().then(updateLogin),0);
+  });
+}
 function googleAvatarUrl(){
   const raw=currentUser?.user_metadata?.avatar_url||currentUser?.user_metadata?.picture||"";
   try{const u=new URL(raw);return u.protocol==="https:"?u.href:""}catch{return ""}
@@ -160,6 +189,7 @@ async function loadProfile(){if(!db||!currentUser)return;const {data,error}=awai
 $("#loginBtn").onclick=()=>modal("loginModal");
 $("#accountBtn").onclick=()=>{const open=$("#accountMenu").classList.toggle("open");$("#accountBtn").setAttribute("aria-expanded",String(open))};
 document.addEventListener("click",e=>{if(!e.target.closest(".nav-actions")){$("#accountMenu").classList.remove("open");$("#accountBtn").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#accountMenu").classList.remove("open");$("#accountBtn").setAttribute("aria-expanded","false")}});
 $("#profileMenuBtn").onclick=()=>{
   if(!currentUser)return;
   const name=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"حساب Google";
@@ -169,7 +199,28 @@ $("#profileMenuBtn").onclick=()=>{
 $("#menuDashboardBtn").onclick=()=>{ $("#accountMenu").classList.remove("open");if(profile?.role==="owner"||profile?.role==="admin")openDashboard() };
 $("#menuLogoutBtn").onclick=async()=>{ $("#accountMenu").classList.remove("open");if(db)await db.auth.signOut();currentUser=null;profile=null;$("#dashboard").style.display="none";$("#publicSite").style.display="block";updateLogin();toast("تم تسجيل الخروج") };
 $("#ownerDashboardBtn").onclick=()=>{if(currentUser?.email?.toLowerCase()===OWNER_EMAIL.toLowerCase()&&profile?.role==="owner")openDashboard();else toast("لوحة المالك متاحة لحساب المالك فقط")};
-$("#googleLogin").onclick=async()=>{if(!authReady())return;const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});if(error)toast(error.message)};
+$("#googleLogin").onclick=async()=>{
+  if(!authReady())return;
+  const button=$("#googleLogin");
+  button.disabled=true;
+  button.textContent="جارٍ الانتقال إلى Google…";
+  try{
+    const {error}=await db.auth.signInWithOAuth({
+      provider:"google",
+      options:{
+        redirectTo:location.origin+location.pathname,
+        queryParams:{prompt:"select_account"}
+      }
+    });
+    if(error){console.error("Google OAuth error:",error);toast("تعذر بدء تسجيل الدخول: "+error.message);}
+  }catch(error){
+    console.error("Google OAuth exception:",error);
+    toast("حدث خطأ أثناء تسجيل الدخول. حاول مجدداً.");
+  }finally{
+    button.disabled=false;
+    button.textContent="المتابعة باستخدام Google ↗";
+  }
+};
 $("#applyBtn").onclick=$("#applyBtn2").onclick=()=>{if(!currentUser){modal("loginModal");return}modal("applyModal")};
 $("#backBtn").onclick=()=>{$("#dashboard").style.display="none";$("#publicSite").style.display="block";window.scrollTo(0,0)};
 $("#logoutBtn").onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;profile=null;$("#dashboard").style.display="none";$("#publicSite").style.display="block";updateLogin();toast("تم تسجيل الخروج")};
