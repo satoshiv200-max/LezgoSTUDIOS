@@ -65,6 +65,33 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 .account-menu .signout{color:#ff9aaa}
 @media(max-width:430px){.account-trigger{max-width:175px;gap:6px;padding:5px}.account-trigger .account-email{max-width:112px;font-size:10px}}
 
+
+/* ===== LezgoSTUDIOS UI upgrade (same dark theme) ===== */
+*{scrollbar-width:thin;scrollbar-color:#3b4668 transparent}::selection{background:#9b83ff66}
+#bar{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,#9b83ff,#65e4e8);transform-origin:right;transform:scaleX(0)}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:drift 22s ease-in-out infinite}
+.aurora i:nth-child(1){width:520px;height:520px;background:#6f55e8;top:-160px;inset-inline-end:-120px}.aurora i:nth-child(2){width:460px;height:460px;background:#0e8a9a;top:42%;inset-inline-start:-160px;animation-delay:-7s}.aurora i:nth-child(3){width:380px;height:380px;background:#c04fd0;bottom:-120px;inset-inline-end:20%;animation-delay:-13s;opacity:.28}
+@keyframes drift{50%{transform:translate(50px,40px) scale(1.15)}}
+.hero{position:relative}.hero:before{content:"";position:absolute;inset:0 -4%;z-index:-1;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 70%)}
+.grad{background:linear-gradient(90deg,#b8a7ff,#68dfe5,#b8a7ff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;animation:shine 6s linear infinite}@keyframes shine{to{background-position:200% center}}
+.stat{padding:12px 18px;border:1px solid #ffffff18;border-radius:16px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);backdrop-filter:blur(6px)}
+.showcase{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.cube:before,.cube:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.cube:before{inset:-36px;border:1px dashed #ffffff38;animation:spin 24s linear infinite}.cube:after{inset:-78px;border:1px solid #9b83ff44;animation:spin 38s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:bob 6s ease-in-out infinite}.f2{animation-delay:-2s}.f3{animation-delay:-4s}@keyframes bob{50%{transform:translateY(-10px)}}
+.primary{position:relative;overflow:hidden}.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff45 50%,transparent 70%);transform:translateX(130%);transition:transform .6s}.primary:hover:after{transform:translateX(-130%)}
+.marquee{overflow:hidden;direction:ltr;white-space:nowrap;border-block:1px solid #ffffff14;background:#ffffff06;padding:14px 0}.marquee div{display:inline-flex;gap:46px;padding-inline-end:46px;animation:marq 34s linear infinite}.marquee span{font-weight:800;font-size:15px;letter-spacing:1px;color:#b9c3d9}.marquee span:nth-child(even){color:#8f7bff}@keyframes marq{to{transform:translateX(-50%)}}
+.navlinks a.on{color:#fff}.navlinks a.on:after{width:100%}
+.card:after,.member:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#9b83ff2e,transparent 65%)}.card:hover:after,.member:hover:after{opacity:1}
+.iconbox,.avatar{transition:transform .3s}.card:hover .iconbox{transform:rotate(-8deg) scale(1.1)}.member:hover .avatar{transform:translateY(-4px) scale(1.06)}
+.num{display:block;font-size:40px;font-weight:900;line-height:1.1;margin-bottom:10px;background:linear-gradient(90deg,#c9bcff,#7fe9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{padding:6px 13px;border:1px solid #ffffff22;border-radius:99px;background:#ffffff0a;font-size:12px;color:#d6dcf0}
+.footer{position:relative}.footer:before{content:"";position:absolute;top:-1px;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,#9b83ff,#65e4e8,transparent)}
+.rv{opacity:0}.rv.in{opacity:1;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.modal.show .dialog{animation:pop .28s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.metric b{background:linear-gradient(90deg,#c9bcff,#7fe9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app{border-inline-start:3px solid #9678ff}.app:has(.pill.pending){border-inline-start-color:var(--gold)}.app:has(.pill.accepted){border-inline-start-color:var(--green)}.app:has(.pill.rejected){border-inline-start-color:var(--red)}
+.appactions .btn.on{background:#9678ff33;border-color:#9678ff}
+@media(max-width:430px){.stat{padding:9px 11px}.marquee span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -86,6 +113,7 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
   </div>
   <button id="profileMenuBtn" type="button" role="menuitem">👤 الملف الشخصي</button>
   <button id="statusMenuBtn" type="button" role="menuitem">📋 حالة طلبي</button>
+  <button id="cardMenuBtn" type="button" role="menuitem" class="hidden">🪪 بطاقتي</button>
   <button id="menuDashboardBtn" type="button" role="menuitem" class="hidden">⚙ لوحة التحكم</button>
   <button id="menuLogoutBtn" type="button" role="menuitem" class="signout">↪ تسجيل الخروج</button>
 </div>
@@ -97,6 +125,7 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 <div class="actions"><button class="btn primary" id="applyBtn">انضم إلى الفريق ←</button><a class="btn secondary" href="#games" style="text-decoration:none">استكشف مشاريعنا</a></div>
 <div class="stats"><div class="stat"><strong>01</strong><small>فريق بطموح كبير</small></div><div class="stat"><strong>∞</strong><small>مساحة للإبداع</small></div><div class="stat"><strong>100%</strong><small>شغف بالتطوير</small></div></div></div>
 <div class="showcase"><div class="cube">🎮</div><div class="float f1">✦ نصنع التجربة</div><div class="float f2">◈ الإبداع يبدأ هنا</div><div class="float f3">LezgoSTUDIOS</div></div></section>
+<div class="marquee" aria-hidden="true"><div><span>✦ ROBLOX</span><span>GAME DEV</span><span>UI / UX</span><span>3D</span><span>ANIMATION</span><span>TESTING</span><span>CREATIVITY</span><span>TEAMWORK</span><span>✦ ROBLOX</span><span>GAME DEV</span><span>UI / UX</span><span>3D</span><span>ANIMATION</span><span>TESTING</span><span>CREATIVITY</span><span>TEAMWORK</span></div></div>
 <section class="section wrap" id="about"><div class="sectionhead"><div class="kicker">من نحن</div><h2>نؤمن بقوة الفكرة والفريق</h2><p class="sub">نبدأ بفكرة بسيطة، ثم نبنيها معاً حتى تصبح تجربة يعيشها اللاعب.</p></div><div class="cards">
 <article class="card"><div class="iconbox">✧</div><h3>هوية إبداعية</h3><p>نبحث عن أفكار مميزة ونمنح كل مشروع طابعاً خاصاً يميزه عن غيره.</p></article>
 <article class="card"><div class="iconbox">⌘</div><h3>تطوير تعاوني</h3><p>نؤمن أن أفضل النتائج تأتي من فريق يتشارك المعرفة والمسؤولية.</p></article>
@@ -109,7 +138,11 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
 <article class="member"><div class="avatar">👑</div><h3>Founder</h3><p>المؤسس وإدارة الرؤية</p></article>
 <article class="member"><div class="avatar">💻</div><h3>Development</h3><p>البرمجة وبناء الأنظمة</p></article>
 <article class="member"><div class="avatar">🎨</div><h3>Creative Team</h3><p>التصميم والفن وصناعة التجربة</p></article></div><p class="hint" style="text-align:center;margin-top:15px">يمكن تعديل أسماء أعضاء الفريق وأدوارهم لاحقاً من ملف الموقع.</p></section>
-<section class="section wrap" id="careers"><div class="join"><div><div class="kicker">انضم إلينا</div><h2>هل لديك مهارة تستحق أن تُرى؟</h2><p class="sub">قدّم طلبك، أخبرنا بما تجيده، ودعنا نبني شيئاً رائعاً معاً.</p></div><button class="btn primary" id="applyBtn2">قدّم طلب الانضمام ←</button></div></section>
+<section class="section wrap" id="how"><div class="sectionhead"><div class="kicker">كيف تنضم؟</div><h2>ثلاث خطوات فقط</h2><p class="sub">عملية بسيطة وواضحة من أول طلب حتى انضمامك للفريق.</p></div><div class="cards">
+<article class="card step"><span class="num">01</span><h3>سجّل الدخول</h3><p>ادخل بحساب Google بضغطة واحدة لحفظ طلبك ومتابعته.</p></article>
+<article class="card step"><span class="num">02</span><h3>قدّم طلبك</h3><p>عرّفنا بمهاراتك وروابط أعمالك، ويمكنك إرسال طلب واحد كل 7 أيام.</p></article>
+<article class="card step"><span class="num">03</span><h3>انتظر القرار</h3><p>تراجع الإدارة طلبك، وتعرف حالته والرتبة المقترحة من حسابك.</p></article></div></section>
+<section class="section wrap" id="careers"><div class="join"><div><div class="kicker">انضم إلينا</div><h2>هل لديك مهارة تستحق أن تُرى؟</h2><p class="sub">قدّم طلبك، أخبرنا بما تجيده، ودعنا نبني شيئاً رائعاً معاً.</p><div class="chips"><span>مبرمج Roblox</span><span>مصمم خرائط</span><span>مصمم واجهات UI</span><span>مصمم 3D</span><span>Animator</span><span>صانع محتوى</span><span>اختبار الألعاب</span></div></div><button class="btn primary" id="applyBtn2">قدّم طلب الانضمام ←</button></div></section>
 </main>
 <section class="dashboard wrap" id="dashboard"><div class="topline"><div><div class="kicker">مساحة الإدارة</div><h2>لوحة تحكم LezgoSTUDIOS</h2><p class="hint" id="dashIdentity"></p></div><button class="btn secondary small" id="backBtn">العودة للموقع</button></div>
 <div class="dashgrid"><aside class="side"><button class="active" data-tab="apps">طلبات التوظيف</button><button id="teamAdmin" data-tab="teamAdmin">إدارة الأعضاء</button><button id="logoutBtn" class="danger">تسجيل الخروج</button></aside>
@@ -130,6 +163,10 @@ h1{line-height:1.22;letter-spacing:-2.4px}.lead{font-size:16px;max-width:610px}
  <div style="display:flex;align-items:center;gap:14px;margin:18px 0"><span id="profileAvatar" class="account-initial" style="width:64px;height:64px;border-radius:50%;font-size:22px">G</span><div><h3 id="profileName" style="margin:0 0 5px">حساب Google</h3><p class="hint" id="profileEmail" style="margin:0;direction:ltr;text-align:right"></p></div></div>
  <div class="notice">تم تسجيل الدخول باستخدام Google. معلومات الحساب مأخوذة من ملفك الشخصي المرتبط بحساب Google.</div>
  </div></div>
+<div class="modal" id="cardModal"><div class="dialog" style="width:min(700px,100%)"><div class="dialoghead"><h3>🪪 بطاقة العضو</h3><button class="close" data-close>×</button></div>
+<canvas id="cardCanvas" width="1000" height="600" style="width:100%;height:auto;display:block;border-radius:22px;background:#0b1020" aria-label="بطاقة عضو LezgoSTUDIOS"></canvas>
+<p class="hint" style="margin:12px 0 0">هذه بطاقة تعريفية للمشاركة، وليست وثيقة رسمية.</p>
+<div class="appactions"><button class="btn primary" id="cardDownload" type="button">⬇ تحميل البطاقة</button><button class="btn secondary" id="cardShare" type="button">↗ مشاركة</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 /* Add your Supabase project URL and anon/public key here. Never put a service_role key in this file. */
@@ -138,7 +175,7 @@ const SUPABASE_ANON_KEY="sb_publishable_7os4YaAPWxqRhU9Urs3YYA_5JfgLBco";
 const OWNER_EMAIL="satoshiv200@gmail.com";
 const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 const db=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let currentUser=null,filter="all",profile=null,applications=[];
+let currentUser=null,filter="all",profile=null,applications=[],member=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let toastTimer;const toast=t=>{let e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),3000)};
 function modal(id,on=true){$("#"+id).classList.toggle("show",on)}
@@ -180,6 +217,7 @@ function updateLogin(){
   account.style.display=currentUser?"inline-flex":"none";
   $("#ownerDashboardBtn").classList.toggle("hidden",!isOwner);
   $("#menuDashboardBtn").classList.toggle("hidden",!(profile?.role==="owner"||profile?.role==="admin"));
+  if(!currentUser)member=null;$("#cardMenuBtn").classList.toggle("hidden",!member);
   if(currentUser){
     const email=currentUser.email||"حساب Google";
     const name=currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||"حساب Google";
@@ -192,7 +230,7 @@ function updateLogin(){
   }
 }
 
-async function loadProfile(){if(!db||!currentUser)return;const {data,error}=await db.from("profiles").select("id,email,role").eq("id",currentUser.id).maybeSingle();if(error){console.error(error);return}profile=data}
+async function loadProfile(){if(!db||!currentUser)return;const {data,error}=await db.from("profiles").select("id,email,role").eq("id",currentUser.id).maybeSingle();if(error){console.error(error);return}profile=data;await refreshMember()}
 $("#loginBtn").onclick=()=>modal("loginModal");
 $("#accountBtn").onclick=()=>{const open=$("#accountMenu").classList.toggle("open");$("#accountBtn").setAttribute("aria-expanded",String(open))};
 document.addEventListener("click",e=>{if(!e.target.closest(".nav-actions")){$("#accountMenu").classList.remove("open");$("#accountBtn").setAttribute("aria-expanded","false")}});
@@ -242,5 +280,72 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.query
 $("#saveRole").onclick=async()=>{if(profile?.role!=="owner"){toast("هذه العملية للمالك فقط");return}let email=$("#memberEmail").value.trim().toLowerCase(),role=$("#memberRole").value;if(!email){toast("أدخل البريد الإلكتروني");return}const {error}=await db.rpc("set_member_role",{p_email:email,p_role:role});if(error){toast(error.message);return}toast("تم تحديث صلاحية العضو")};
 $("#applyForm").onsubmit=async e=>{e.preventDefault();if(!currentUser||!db){toast("سجّل الدخول أولاً وأكمل إعداد الخادم");return}const f=new FormData(e.target);const {error}=await db.rpc("submit_application",{p_name:f.get("name"),p_roblox:f.get("roblox"),p_requested_role:f.get("role"),p_message:f.get("message"),p_portfolio_url:f.get("portfolio")||null});if(error){toast(error.message);return}e.target.reset();modal("applyModal",false);toast("تم إرسال طلبك بنجاح!");showStatus()}
 async function showStatus(){if(!db||!currentUser)return;const {data,error}=await db.from("applications").select("status,requested_role,assigned_role,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(1).maybeSingle();if(error){toast(error.message);return}$("#statusContent").innerHTML=data?`<p>آخر طلب: <b>${statusAr(data.status)}</b></p><p>المجال: ${esc(data.requested_role)}</p><p>تاريخ الإرسال: ${new Date(data.created_at).toLocaleString("ar")}</p>${data.assigned_role?`<p>الرتبة: ${esc(data.assigned_role)}</p>`:""}`:"<p>لم ترسل أي طلب بعد.</p>";modal("statusModal")}
+
+/* ---------- Digital member card ---------- */
+async function refreshMember(){
+  member=null;if(!db||!currentUser)return;
+  const {data,error}=await db.from("applications").select("applicant_name,assigned_role,created_at").eq("user_id",currentUser.id).eq("status","accepted").order("created_at",{ascending:false}).limit(1).maybeSingle();
+  if(error){console.error(error);return}
+  member=data&&data.assigned_role?data:null;
+  if(member){try{if(!localStorage.getItem("lz_card_"+currentUser.id)){localStorage.setItem("lz_card_"+currentUser.id,"1");toast("🎉 تم قبولك! بطاقة العضو جاهزة من قائمة حسابك")}}catch{}}
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const loadImg=(src,cors)=>new Promise(res=>{const i=new Image();if(cors)i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
+async function drawCard(m){
+  const cv=$("#cardCanvas"),c=cv.getContext("2d"),W=1000,H=600,F="Cairo,Tahoma,sans-serif";
+  try{await document.fonts.load("900 40px Cairo");await document.fonts.load("600 24px Cairo")}catch{}
+  c.clearRect(0,0,W,H);c.save();rr(c,0,0,W,H,44);c.clip();
+  let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,"#1b1740");g.addColorStop(.55,"#0d1424");g.addColorStop(1,"#0a2b33");c.fillStyle=g;c.fillRect(0,0,W,H);
+  [[W-60,30,380,"#7c5cff66"],[40,H-10,340,"#36c5d055"]].forEach(([x,y,r,col])=>{const rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,col);rg.addColorStop(1,"#0000");c.fillStyle=rg;c.fillRect(0,0,W,H)});
+  c.restore();
+  rr(c,2,2,W-4,H-4,43);const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#a995ff");bg.addColorStop(1,"#5edbe1");c.strokeStyle=bg;c.lineWidth=3;c.stroke();
+  c.textBaseline="alphabetic";
+  const logo=document.querySelector(".logo img");
+  if(logo&&logo.complete&&logo.naturalWidth){const k=Math.min(96/logo.naturalWidth,72/logo.naturalHeight);c.drawImage(logo,50,40,logo.naturalWidth*k,logo.naturalHeight*k)}
+  c.direction="ltr";c.textAlign="left";c.font="900 34px "+F;c.fillStyle="#f7f8ff";c.fillText("Lezgo",160,92);const w1=c.measureText("Lezgo").width;c.fillStyle="#a996ff";c.fillText("STUDIOS",160+w1,92);
+  c.textAlign="right";c.fillStyle="#9fb0cc";c.font="700 20px "+F;if("letterSpacing" in c)c.letterSpacing="5px";c.fillText("MEMBER CARD",W-52,86);if("letterSpacing" in c)c.letterSpacing="0px";
+  const ln=c.createLinearGradient(50,0,W-50,0);ln.addColorStop(0,"#ffffff00");ln.addColorStop(.5,"#ffffff33");ln.addColorStop(1,"#ffffff00");c.fillStyle=ln;c.fillRect(50,140,W-100,2);
+  // avatar
+  const cx=810,cy=320,R=98,url=googleAvatarUrl(),img=url?await loadImg(url,true):null,name=(m.applicant_name||"عضو").trim();
+  c.save();c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.clip();
+  if(img){const k=Math.max(2*R/img.width,2*R/img.height);c.drawImage(img,cx-img.width*k/2,cy-img.height*k/2,img.width*k,img.height*k)}
+  else{const ag=c.createLinearGradient(cx-R,cy-R,cx+R,cy+R);ag.addColorStop(0,"#9b83ff");ag.addColorStop(1,"#36b9c5");c.fillStyle=ag;c.fillRect(cx-R,cy-R,2*R,2*R);c.fillStyle="#fff";c.font="900 92px "+F;c.textAlign="center";c.textBaseline="middle";c.direction="ltr";c.fillText([...name][0].toUpperCase(),cx,cy+4);c.textBaseline="alphabetic"}
+  c.restore();c.beginPath();c.arc(cx,cy,R+10,0,Math.PI*2);const rg=c.createLinearGradient(cx-R,cy-R,cx+R,cy+R);rg.addColorStop(0,"#b8a7ff");rg.addColorStop(1,"#5edbe1");c.strokeStyle=rg;c.lineWidth=6;c.stroke();
+  // name + role
+  c.direction="rtl";c.textAlign="right";c.fillStyle="#f7f8ff";let fs=60;c.font="900 "+fs+"px "+F;while(c.measureText(name).width>560&&fs>26){fs-=2;c.font="900 "+fs+"px "+F}c.fillText(name,690,300);
+  c.fillStyle="#9fb0cc";c.font="600 22px "+F;c.fillText("الرتبة في الفريق",690,356);
+  const role=String(m.assigned_role||"");c.font="800 34px "+F;const pw=Math.min(c.measureText(role).width+70,560);
+  const pg=c.createLinearGradient(690-pw,0,690,0);pg.addColorStop(0,"#6d59e7");pg.addColorStop(1,"#397fbc");rr(c,690-pw,376,pw,64,32);c.fillStyle=pg;c.fill();
+  c.fillStyle="#fff";c.textAlign="center";c.textBaseline="middle";c.fillText(role,690-pw/2,410);c.textBaseline="alphabetic";
+  // footer
+  c.fillStyle="#ffffff22";c.fillRect(50,486,W-100,1);
+  const id="LZG-"+String(currentUser.id).replace(/-/g,"").slice(0,6).toUpperCase();
+  c.direction="ltr";c.textAlign="left";c.fillStyle="#9fb0cc";c.font="600 20px "+F;c.fillText("رقم العضوية",50,528);c.fillStyle="#f7f8ff";c.font="800 32px "+F;c.fillText(id,50,570);
+  c.direction="rtl";c.textAlign="right";c.fillStyle="#9fb0cc";c.font="600 20px "+F;c.fillText("تاريخ الانضمام",W-50,528);
+  let d="";try{d=new Date(m.created_at).toLocaleDateString("ar",{year:"numeric",month:"long",day:"numeric",numberingSystem:"latn"})}catch{}
+  c.fillStyle="#f7f8ff";c.font="800 30px "+F;c.fillText(d,W-50,570);
+}
+$("#cardMenuBtn").onclick=async()=>{$("#accountMenu").classList.remove("open");if(!member){toast("البطاقة متاحة بعد قبول طلبك");return}modal("cardModal");await drawCard(member)};
+function cardBlob(cb){try{$("#cardCanvas").toBlob(b=>b?cb(b):toast("تعذر حفظ الصورة"),"image/png")}catch{toast("تعذر حفظ الصورة، التقط لقطة شاشة للبطاقة")}}
+$("#cardDownload").onclick=()=>cardBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="LezgoSTUDIOS-member-card.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)});
+$("#cardShare").onclick=()=>cardBlob(async b=>{const f=new File([b],"LezgoSTUDIOS-member-card.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"LezgoSTUDIOS"})}catch{}}else{$("#cardDownload").click();toast("المشاركة غير مدعومة هنا، تم تحميل البطاقة")}});
+
+(()=>{try{
+const bar=document.createElement("div");bar.id="bar";document.body.append(bar);
+const au=document.createElement("div");au.className="aurora";au.innerHTML="<i></i><i></i><i></i>";document.body.prepend(au);
+addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?scrollY/m:0)+")"},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".sectionhead,.card,.member,.join,.stat,.chips").forEach((e,i)=>{e.classList.add("rv");e.style.setProperty("--d",(i%3)*.1+"s");io.observe(e)});
+const links=[...document.querySelectorAll(".navlinks a")];
+const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["home","about","games","team","careers"].forEach(id=>{const e=document.getElementById(id);e&&so.observe(e)});
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card,.member");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+const sc=document.querySelector(".showcase");
+if(sc&&matchMedia("(hover:hover)").matches){sc.addEventListener("pointermove",e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});sc.addEventListener("pointerleave",()=>{sc.style.transform=""})}
+const co=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;co.unobserve(x.target);const t=x.target.dataset.t,n=parseInt(t,10),suf=t.endsWith("%")?"%":"";let i=0;const iv=setInterval(()=>{i+=Math.max(1,Math.ceil(n/30));if(i>=n){i=n;clearInterval(iv)}x.target.textContent=(t.startsWith("0")?String(i).padStart(2,"0"):i)+suf},30)}));
+document.querySelectorAll(".stat strong").forEach(s=>{const t=s.textContent.trim();if(/^\d+%?$/.test(t)){s.dataset.t=t;co.observe(s)}});
+const fb=[...document.querySelectorAll("[data-filter]")];fb[0]&&fb[0].classList.add("on");
+fb.forEach(b=>b.addEventListener("click",()=>fb.forEach(x=>x.classList.toggle("on",x===b))));
+}catch(e){console.warn("UI enhancements:",e)}})();
 refreshSession();
 </script></body></html>
